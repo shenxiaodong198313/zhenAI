@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI时代的超级个体进化指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f1419 0%, #1a2332 50%, #0f1419 100%);
+            color: #ffffff;
+            overflow: hidden;
+            cursor: pointer;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            z-index: 1;
+        }
+
+        /* 图片容器样式 */
+        .image-container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        /* 多图页面统一布局 - 应用于所有包含多张图片的页面 */
+        #slide5 .image-container,
+        #slide6 .image-container,
+        #slide9 .image-container,
+        #slide10 .image-container,
+        #slide12 .image-container,
+        #slide13 .image-container,
+        #slide15 .image-container,
+        #slide16 .image-container {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            height: 100vh !important;
+            width: 100% !important;
+            position: relative !important;
+            gap: 30px !important;
+            padding: 40px !important; /* 减少padding给图片更多空间 */
+            box-sizing: border-box !important;
+        }
+
+        /* 单图/单视频页面统一布局 - 垂直水平居中 */
+        #slide14 .image-container,
+        #slide17 .image-container,
+        #slide27 .image-container,
+        #slide28 .image-container,
+        #slide29 .image-container,
+        #slide30 .image-container,
+        #slide31 .image-container,
+        #slide32 .image-container,
+        #slide33 .image-container,
+        #slide34 .image-container,
+        #slide35 .image-container,
+        #slide36 .image-container,
+        #slide37 .image-container {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            height: 100vh !important;
+            width: 100% !important;
+            position: relative !important;
+            padding: 60px !important;
+            box-sizing: border-box !important;
+        }
+
+        /* 图片包装器样式 */
+        .image-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            margin: 10px;
+            min-width: 0; /* 确保flex子项可以收缩 */
+        }
+
+        /* 文字内容容器样式 */
+        .text-content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            height: 600px;
+            padding: 10px;
+            flex: 1;
+            margin: 10px;
+        }
+
+        /* 图片样式 */
+        .slide img, .slide video {
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* 所有图片统一高度 - 强制设置（会被特定页面覆盖） */
+        .image-wrapper img, .image-wrapper video {
+            height: 500px !important;
+            width: auto !important;
+            object-fit: contain !important;
+            border: none !important;
+            box-shadow: none !important;
+            display: block !important;
+            margin: 0 auto !important;
+            /* 移除 border-radius: 0，让特定页面的圆角设置生效 */
+            /* 注意：特定页面的650px设置会覆盖这里的500px */
+        }
+        
+        /* 第34页视频特殊样式 - 自适应尺寸无空白 */
+        #slide34 .image-wrapper video {
+            max-height: 60vh !important;
+            max-width: 35vw !important;
+            height: auto !important;
+            width: auto !important;
+            min-height: unset !important;
+            min-width: unset !important;
+            object-fit: contain !important;
+            display: block !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            border-radius: 0 !important;
+            background: none !important;
+            box-shadow: none !important;
+            overflow: visible !important;
+        }
+
+        /* 多图页面图片包装器统一样式 */
+        #slide5 .image-wrapper,
+        #slide6 .image-wrapper,
+        #slide9 .image-wrapper,
+        #slide10 .image-wrapper,
+        #slide12 .image-wrapper,
+        #slide13 .image-wrapper,
+        #slide15 .image-wrapper,
+        #slide16 .image-wrapper {
+            display: flex !important;
+            align-items: center !important; 
+            justify-content: center !important;
+            flex: 0 0 auto !important; /* 不伸缩，保持原始尺寸 */
+        }
+
+        /* 单图/单视频页面图片包装器样式 */
+        #slide14 .image-wrapper,
+        #slide17 .image-wrapper,
+        #slide27 .image-wrapper,
+        #slide28 .image-wrapper,
+        #slide29 .image-wrapper,
+        #slide30 .image-wrapper,
+        #slide31 .image-wrapper,
+        #slide32 .image-wrapper,
+        #slide33 .image-wrapper,
+        #slide34 .image-wrapper,
+        #slide35 .image-wrapper,
+        #slide36 .image-wrapper,
+        #slide37 .image-wrapper {
+            display: flex !important;
+            align-items: center !important; 
+            justify-content: center !important;
+            flex: 0 0 auto !important; /* 不伸缩，保持原始尺寸 */
+        }
+        
+        /* 多图页面所有图片统一高度设置 + 视觉增强 */
+        #slide5 .image-wrapper img,
+        #slide6 .image-wrapper img,
+        #slide9 .image-wrapper img,
+        #slide10 .image-wrapper img,
+        #slide12 .image-wrapper img,
+        #slide13 .image-wrapper img {
+            height: 650px !important; /* 增大图片高度，减少留白 */
+            width: auto !important;
+            object-fit: contain !important;
+            display: block !important;
+            margin: 0 !important;
+            padding: 10px !important; /* 内边距 */
+            border: 2px solid rgba(255, 255, 255, 0.3) !important; /* 2像素半透明白色边框 */
+            border-radius: 10px !important; /* 边框容器和图片内容都10px圆角 */
+            background: rgba(255, 255, 255, 0.05) !important; /* 轻微背景色增强视觉效果 */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important; /* 轻微阴影增加层次感 */
+            overflow: hidden !important; /* 确保图片内容圆角效果 */
+        }
+
+        /* 第15页特殊处理 - 等比例缩小防止超出边界 */
+        #slide15 .image-wrapper img {
+            height: 550px !important; /* 比其他页面稍小，但保持统一高度 */
+            width: auto !important;
+            object-fit: contain !important;
+            display: block !important;
+            margin: 0 !important;
+            padding: 10px !important; /* 内边距 */
+            border: 2px solid rgba(255, 255, 255, 0.3) !important; /* 2像素半透明白色边框 */
+            border-radius: 10px !important; /* 边框容器和图片内容都10px圆角 */
+            background: rgba(255, 255, 255, 0.05) !important; /* 轻微背景色增强视觉效果 */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important; /* 轻微阴影增加层次感 */
+            overflow: hidden !important; /* 确保图片内容圆角效果 */
+        }
+
+        /* 第16页特殊处理 - 防止超出边界 */
+        #slide16 .image-wrapper img {
+            height: 600px !important; /* 统一高度 */
+            width: auto !important;
+            max-width: 40vw !important; /* 限制最大宽度防止超出 */
+            object-fit: contain !important;
+            display: block !important;
+            margin: 0 !important;
+            padding: 10px !important; /* 内边距 */
+            border: 2px solid rgba(255, 255, 255, 0.3) !important; /* 2像素半透明白色边框 */
+            border-radius: 10px !important; /* 边框容器和图片内容都10px圆角 */
+            background: rgba(255, 255, 255, 0.05) !important; /* 轻微背景色增强视觉效果 */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important; /* 轻微阴影增加层次感 */
+            overflow: hidden !important; /* 确保图片内容圆角效果 */
+        }
+
+        /* 单图页面图片统一样式 + 视觉增强 - 自适应尺寸 */
+        #slide14 .image-wrapper img,
+        #slide27 .image-wrapper img,
+        #slide28 .image-wrapper img,
+        #slide29 .image-wrapper img,
+        #slide30 .image-wrapper img,
+        #slide31 .image-wrapper img,
+        #slide32 .image-wrapper img,
+        #slide33 .image-wrapper img,
+        #slide34 .image-wrapper img,
+        #slide35 .image-wrapper img,
+        #slide36 .image-wrapper img,
+        #slide37 .image-wrapper img {
+            max-height: 70vh !important; /* 最大高度为视口的70% */
+            max-width: 80vw !important; /* 最大宽度为视口的80% */
+            width: auto !important;
+            height: auto !important; /* 让高度自适应图片比例 */
+            object-fit: contain !important;
+            display: block !important;
+            margin: 0 !important;
+            padding: 10px !important; /* 内边距 */
+            border: 2px solid rgba(255, 255, 255, 0.3) !important; /* 2像素半透明白色边框 */
+            border-radius: 10px !important; /* 边框容器和图片内容都10px圆角 */
+            background: rgba(255, 255, 255, 0.05) !important; /* 轻微背景色增强视觉效果 */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important; /* 轻微阴影增加层次感 */
+            overflow: hidden !important; /* 确保图片内容圆角效果 */
+        }
+
+        /* 单视频页面视频统一样式 + 视觉增强 - 自适应尺寸 */
+        #slide17 .image-wrapper video {
+            max-height: 70vh !important; /* 最大高度为视口的70% */
+            max-width: 80vw !important; /* 最大宽度为视口的80% */
+            width: auto !important;
+            height: auto !important; /* 让高度自适应视频比例 */
+            object-fit: contain !important;
+            display: block !important;
+            margin: 0 !important;
+            padding: 10px !important; /* 内边距 */
+            border: 2px solid rgba(255, 255, 255, 0.3) !important; /* 2像素半透明白色边框 */
+            border-radius: 10px !important; /* 边框容器和视频内容都10px圆角 */
+            background: rgba(255, 255, 255, 0.05) !important; /* 轻微背景色增强视觉效果 */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important; /* 轻微阴影增加层次感 */
+            overflow: hidden !important; /* 确保视频内容圆角效果 */
+        }
+
+
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .presentation-container::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-attachment: fixed;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #3b82f6;
+        }
+
+        h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #60a5fa;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .subtitle {
+            font-size: 2.2rem;
+            color: #10b981;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-arrow {
+            background: rgba(59, 130, 246, 0.8);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .nav-arrow:hover {
+            background: rgba(59, 130, 246, 1);
+        }
+
+        .fullscreen-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fullscreen-btn:hover {
+            background: rgba(0, 0, 0, 0.9);
+            transform: scale(1.1);
+        }
+
+        .fullscreen-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* 第34页特殊处理 - 确保播放按钮可以被点击 */
+        #slide34 .slide-content {
+            pointer-events: none !important;
+        }
+        
+        #slide34 .image-container {
+            pointer-events: none !important;
+        }
+        
+        #slide34 .image-wrapper {
+            pointer-events: none !important;
+        }
+        
+        #slide34 .image-wrapper video {
+            pointer-events: auto !important;
+        }
+        
+        #slide34 button {
+            pointer-events: auto !important;
+            z-index: 99999 !important;
+        }
+        
+        #slide34 h2 {
+            pointer-events: auto !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- 幻灯片1: 封面 -->
+        <div class="slide active" id="slide1">
+            <div class="slide-content">
+                <h1>AI时代的超级个体进化指南</h1>
+                <p class="subtitle">打造一人公司的智能操作系统</p>
+            </div>
+        </div>
+
+        <!-- 幻灯片2: 目录 -->
+        <div class="slide" id="slide2">
+            <div class="slide-content">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">目录</h2>
+                <div style="display: flex; flex-direction: column; gap: 30px; margin: 40px 0; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 10px; padding: 30px; text-align: left; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #3b82f6; margin: 0; font-size: 2.2rem;">1. AI时代前后创业的变化</h4>
+                    </div>
+                    <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 10px; padding: 30px; text-align: left; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #3b82f6; margin: 0; font-size: 2.2rem;">2. AI在给创业者带来的机会</h4>
+                    </div>
+                    <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 10px; padding: 30px; text-align: left; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="color: #3b82f6; margin: 0; font-size: 2.2rem;">3. 如何帮助创业者构建创业体系</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片3: 自我介绍 -->
+        <div class="slide" id="slide3">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">自我介绍</h2>
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 40px 40px 80px 40px; max-width: 1200px; margin: 0 auto;">
+                    
+                    <!-- 姓名部分 -->
+                    <div style="text-align: center; margin-bottom: 60px;">
+                        <h1 style="color: #60a5fa; font-size: 3.5rem; margin-bottom: 15px; font-weight: bold;">沈晓冬</h1>
+                        <p style="color: #10b981; font-size: 1.8rem; margin: 0; font-weight: 500;">连续创业者 | SaaS公司联合创始人/副总裁</p>
+                    </div>
+
+                    <!-- 主要信息网格 -->
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; width: 100%; margin-bottom: 50px;">
+                        
+                        <!-- 创业经历 -->
+                        <div style="background: rgba(59, 130, 246, 0.1); border-left: 4px solid #3b82f6; padding: 30px; border-radius: 10px;">
+                            <h3 style="color: #3b82f6; font-size: 1.8rem; margin-bottom: 20px; font-weight: bold;">🚀 创业经历</h3>
+                            <p style="color: white; font-size: 1.5rem; margin-bottom: 12px; line-height: 1.6;">2007年至今，17年创业历程</p>
+                            <p style="color: white; font-size: 1.5rem; margin-bottom: 12px; line-height: 1.6;">两段0→1创业经历</p>
+                            <p style="color: #10b981; font-size: 1.6rem; margin: 0; font-weight: bold;">现任估值6亿SaaS公司高管</p>
+                        </div>
+
+                        <!-- 技术能力 -->
+                        <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981; padding: 30px; border-radius: 10px;">
+                            <h3 style="color: #10b981; font-size: 1.8rem; margin-bottom: 20px; font-weight: bold;">💻 技术实力</h3>
+                            <p style="color: white; font-size: 1.5rem; margin-bottom: 12px; line-height: 1.6;">视觉设计能力</p>
+                            <p style="color: white; font-size: 1.5rem; margin-bottom: 12px; line-height: 1.6;">百万行标准化前端代码经验</p>
+                            <p style="color: #60a5fa; font-size: 1.6rem; margin: 0; font-weight: bold;">前端·UI·产品·销售一体化</p>
+                        </div>
+
+                        <!-- 产品经验 -->
+                        <div style="background: rgba(245, 158, 11, 0.1); border-left: 4px solid #f59e0b; padding: 30px; border-radius: 10px;">
+                            <h3 style="color: #f59e0b; font-size: 1.8rem; margin-bottom: 20px; font-weight: bold;">🛠️ 产品矩阵</h3>
+                            <p style="color: white; font-size: 1.5rem; margin-bottom: 12px; line-height: 1.6;">SNS · CMS · BBS · Blog</p>
+                            <p style="color: white; font-size: 1.5rem; margin-bottom: 12px; line-height: 1.6;">Wiki · 团购 · 电商</p>
+                            <p style="color: #3b82f6; font-size: 1.6rem; margin: 0; font-weight: bold;">全生态产品设计经验</p>
+                        </div>
+
+                        <!-- 商业成就 -->
+                        <div style="background: rgba(239, 68, 68, 0.1); border-left: 4px solid #ef4444; padding: 30px; border-radius: 10px;">
+                            <h3 style="color: #ef4444; font-size: 1.8rem; margin-bottom: 20px; font-weight: bold;">💰 商业成果</h3>
+                            <p style="color: white; font-size: 1.5rem; margin-bottom: 12px; line-height: 1.6;">独立完成销售闭环</p>
+                            <p style="color: white; font-size: 1.5rem; margin-bottom: 12px; line-height: 1.6;">超过2000万订单业绩</p>
+                            <p style="color: #10b981; font-size: 1.6rem; margin: 0; font-weight: bold;">技术+商业双重验证</p>
+                        </div>
+
+                    </div>
+
+                    <!-- 当前状态 -->
+                    <div style="text-align: center; background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(16, 185, 129, 0.2)); border: 2px solid rgba(59, 130, 246, 0.4); border-radius: 15px; padding: 25px; width: 100%; margin-bottom: 20px;">
+                        <h3 style="color: #f59e0b; font-size: 2.2rem; margin-bottom: 10px; font-weight: bold;">🤖 第三次AI创业进行中</h3>
+                        <p style="color: #94a3b8; font-size: 1.4rem; margin: 0;">探索AI时代的超级个体可能性</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片4: AI时代前后创业的变化 -->
+        <div class="slide" id="slide4">
+            <div class="slide-content">
+                <h1 style="font-size: 8rem; margin-bottom: 40px;">01</h1>
+                <h2 style="text-align: center; margin: 0; font-size: 2.5rem; color: white;">AI时代前后创业的变化</h2>
+            </div>
+        </div>
+
+        <!-- 幻灯片5: 产品预览 -->
+        <div class="slide" id="slide5">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">2025年之前的创业团队组织</h2>
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <img src="img/0001.jpg" alt="产品预览图片1">
+                    </div>
+                    <div class="image-wrapper">
+                        <img src="img/0002.jpg" alt="产品预览图片2">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片6: 产品预览 -->
+        <div class="slide" id="slide6">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">2025年之前的创业团队组织</h2>
+                <div class="image-container">
+                    <div class="image-wrapper">
+                        <img src="img/0003.png" alt="产品预览图片3">
+                    </div>
+                    <div class="image-wrapper">
+                        <img src="img/0004.png" alt="产品预览图片4">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片7: 2025年之前的创业团队组织 -->
+        <div class="slide" id="slide7">
+            <div class="slide-content">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">2025年之前的创业团队组织</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 20px 0;">
+                    <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 10px; padding: 20px; text-align: left;">
+                        <h4 style="color: #3b82f6; margin-bottom: 10px; font-size: 1.6rem; font-weight: bold;">产品创始人</h4>
+                        <p style="color: #94a3b8; font-size: 1rem;">负责产品战略和方向</p>
+                    </div>
+                    <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 10px; padding: 20px; text-align: left;">
+                        <h4 style="color: #3b82f6; margin-bottom: 10px; font-size: 1.6rem; font-weight: bold;">技术合伙人(后端)</h4>
+                        <p style="color: #94a3b8; font-size: 1rem;">负责后端技术架构</p>
+                    </div>
+                    <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 10px; padding: 20px; text-align: left;">
+                        <h4 style="color: #3b82f6; margin-bottom: 10px; font-size: 1.6rem; font-weight: bold;">客户端技术合伙人</h4>
+                        <p style="color: #94a3b8; font-size: 1rem;">负责前端和移动端开发</p>
+                    </div>
+                    <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 10px; padding: 20px; text-align: left;">
+                        <h4 style="color: #3b82f6; margin-bottom: 10px; font-size: 1.6rem; font-weight: bold;">视觉设计师</h4>
+                        <p style="color: #94a3b8; font-size: 1rem;">负责产品视觉设计</p>
+                    </div>
+                    <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 10px; padding: 20px; text-align: left;">
+                        <h4 style="color: #3b82f6; margin-bottom: 10px; font-size: 1.6rem; font-weight: bold;">运营合伙人</h4>
+                        <p style="color: #94a3b8; font-size: 1rem;">负责产品运营和推广</p>
+                    </div>
+                    <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 10px; padding: 20px; text-align: left;">
+                        <h4 style="color: #3b82f6; margin-bottom: 10px; font-size: 1.6rem; font-weight: bold;">财务</h4>
+                        <p style="color: #94a3b8; font-size: 1rem;">负责财务管理和投资</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片8: 2025年之前的创业团队组织 -->
+        <div class="slide" id="slide8">
+            <div class="slide-content">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">2025年之前的创业团队组织</h2>
+                <div style="text-align: center; margin: 60px 0;">
+                    <h3 style="font-size: 2.5rem; margin-bottom: 30px;">6个人的创始团队用时半年完成标准产品上线</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片9: 2025年之后的创业团队组织 -->
+        <div class="slide" id="slide9">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">2025年之后的创业团队组织</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <img src="img/0005.jpg" alt="产品预览图片5">
+                    </div>
+                    <div class="image-wrapper ">
+                        <img src="img/0006.jpg" alt="产品预览图片6">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片10: 2025年之后的创业团队组织 -->
+        <div class="slide" id="slide10">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">2025年之后的创业团队组织</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <img src="img/0007.jpg" alt="产品预览图片7">
+                    </div>
+                    <div class="image-wrapper ">
+                        <img src="img/0008.jpg" alt="产品预览图片8">
+                    </div>
+                    <div class="text-content-wrapper">
+                        <h3 style="color: #3b82f6; font-size: 2rem; margin-bottom: 20px; text-align: left;">当前绝大多数人的认知</h3>
+                        <p style="color: white; font-size: 1.8rem; text-align: left; margin: 0; line-height: 1.4;">AI无法生成<span style="color: #60a5fa; font-weight: bold;">复杂业务</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片11: AI应用生成程度 -->
+        <div class="slide" id="slide11">
+            <div class="slide-content">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">2025年之后的创业团队组织</h2>
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; text-align: center; padding: 60px;">
+                    <h3 style="color: #3b82f6; font-size: 2.5rem; margin-bottom: 40px; line-height: 1.4;">AI究竟可以在应用生成上到达什么程度</h3>
+                    <div style="background: rgba(59, 130, 246, 0.1); border: 2px solid rgba(59, 130, 246, 0.3); border-radius: 15px; padding: 40px; margin-top: 30px;">
+                        <p style="color: white; font-size: 2rem; margin: 0; line-height: 1.5;">我用AI从0到1的第一个原创应用<br><span style="color: #60a5fa; font-weight: bold; font-size: 2.2rem;">用时100小时</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片12: 2025年之后的创业团队组织 -->
+        <div class="slide" id="slide12">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">2025年之后的创业团队组织</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <img src="img/0009.jpg" alt="产品预览图片9">
+                    </div>
+                    <div class="image-wrapper ">
+                        <img src="img/0010.jpg" alt="产品预览图片10">
+                    </div>
+                    <div class="image-wrapper ">
+                        <img src="img/0011.jpg" alt="产品预览图片11">
+                    </div>
+                    <div class="image-wrapper ">
+                        <img src="img/0012.jpg" alt="产品预览图片12">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片13: 2025年之后的创业团队组织 -->
+        <div class="slide" id="slide13">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">2025年之后的创业团队组织</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <img src="img/0013.jpg" alt="产品预览图片13">
+                    </div>
+                    <div class="image-wrapper ">
+                        <img src="img/0014.jpg" alt="产品预览图片14">
+                    </div>
+                    <div class="image-wrapper ">
+                        <img src="img/0015.jpg" alt="产品预览图片15">
+                    </div>
+                    <div class="image-wrapper ">
+                        <img src="img/0016.jpg" alt="产品预览图片16">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片14: 2025年之后的创业团队组织 -->
+        <div class="slide" id="slide14">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">2025年之后的创业团队组织</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <img src="img/0017.png" alt="产品预览图片17">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片15: 2025年之后的创业团队组织 -->
+        <div class="slide" id="slide15">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">2025年之后的创业团队组织</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <img src="img/0018.png" alt="产品预览图片18">
+                    </div>
+                    <div class="image-wrapper ">
+                        <img src="img/0019.png" alt="产品预览图片19">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片16: 2025年之后的创业团队组织 -->
+        <div class="slide" id="slide16">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">2025年之后的创业团队组织</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <img src="img/0020.png" alt="产品预览图片20">
+                    </div>
+                    <div class="image-wrapper ">
+                        <img src="img/0021.png" alt="产品预览图片21">
+                    </div>
+                    <div class="image-wrapper ">
+                        <img src="img/0022.png" alt="产品预览图片22">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片17: 2025年之后的创业团队组织 -->
+        <div class="slide" id="slide17">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">2025年之后的创业团队组织</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <video id="video17" src="img/0023.mp4" loop="false" tabindex="-1">
+                            您的浏览器不支持视频播放。
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片18: 创业团队构成变革 -->
+        <div class="slide" id="slide18">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">2025年之后的创业团队组织</h2>
+                <div style="display: flex; align-items: center; justify-content: center; padding: 0 60px;">
+                    <h3 style="color: #3b82f6; font-size: 4.2rem; text-align: center; line-height: 1.3; margin: 0; font-weight: bold;">创业团队构成变革：<br>水桶短板互补成团变成<span style="color: #10b981;">一人成团</span></h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片19: 现阶段团队构成 -->
+        <div class="slide" id="slide19">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">2025年之后的创业团队组织</h2>
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 60px;">
+                    <h3 style="color: #3b82f6; font-size: 3.4rem; text-align: center; margin-bottom: 50px; font-weight: bold;">现阶段：1个创始人+<span style="color: #f59e0b; font-weight: bold;">AI</span></h3>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; margin-bottom: 50px;">
+                        <div style="text-align: center;">
+                            <h4 style="color: #60a5fa; font-size: 2.4rem; margin-bottom: 15px; font-weight: bold;">AI团队效率</h4>
+                        </div>
+                        <div style="text-align: center;">
+                            <h4 style="color: #60a5fa; font-size: 2.4rem; margin-bottom: 15px; font-weight: bold;">AI试错的能力</h4>
+                        </div>
+                        <div style="text-align: center;">
+                            <h4 style="color: #60a5fa; font-size: 2.4rem; margin-bottom: 15px; font-weight: bold;">AI重构的能力</h4>
+                        </div>
+                    </div>
+                    <h3 style="color: #10b981; font-size: 4.2rem; text-align: center; margin: 0; font-weight: bold;">百倍提升</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片20: AI时代不是软件大战，是"理解大战" -->
+        <div class="slide" id="slide20">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">2025年之后的创业团队组织</h2>
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 60px;">
+                    <h3 style="color: #3b82f6; font-size: 3.4rem; text-align: center; margin-bottom: 40px; font-weight: bold;">AI时代不是软件大战，是"理解大战"</h3>
+                    <div style="text-align: left; line-height: 2; max-width: 1000px;">
+                        <p style="color: #94a3b8; font-size: 1.7rem; margin-bottom: 25px;">曾经，软件产品拼的是功能、流程、代码质量。但Agent产品只拼两个东西：</p>
+                        <div style="margin-bottom: 25px;">
+                            <p style="color: #60a5fa; font-size: 1.9rem; margin-bottom: 15px; font-weight: bold;">1. 谁更懂人类的行为逻辑</p>
+                            <p style="color: #60a5fa; font-size: 1.9rem; margin-bottom: 15px; font-weight: bold;">2. 谁更快把它用自然语言翻译成AI能懂的结构</p>
+                        </div>
+                        <p style="color: #94a3b8; font-size: 1.7rem; margin-bottom: 25px;">这时候最有价值的不是算法，不是技术，不是模型调参。是<span style="color: #f59e0b; font-weight: bold; font-size: 1.8rem;">【人文结构感 + 商业组织力 + 情绪洞察 + 场景预测】</span>。</p>
+                        <p style="color: #94a3b8; font-size: 1.7rem; margin: 0;">不是写程序，而是写世界运行的规则。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片21: 02 AI在当下能给创业者带来什么机会 -->
+        <div class="slide" id="slide21">
+            <div class="slide-content">
+                <h1 style="font-size: 8rem; margin-bottom: 40px;">02</h1>
+                <h2 style="text-align: center; margin: 0; font-size: 2.5rem; color: white;">02 AI在当下能给创业者带来什么机会</h2>
+            </div>
+        </div>
+
+        <!-- 幻灯片22: 软件行业机会 -->
+        <div class="slide" id="slide22">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">AI在当下能够给创业者带来什么机会</h2>
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 60px;">
+                    <h3 style="color: #3b82f6; font-size: 4.2rem; text-align: center; margin-bottom: 50px; font-weight: bold;">软件行业机会</h3>
+                    <div style="background: rgba(239, 68, 68, 0.1); border: 2px solid rgba(239, 68, 68, 0.3); border-radius: 15px; padding: 40px; text-align: center;">
+                        <h4 style="color: #ef4444; font-size: 3.4rem; margin: 0; font-weight: bold;">传统软件公司、SAAS公司的护城河被击破</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片23: 独立开发者机会 -->
+        <div class="slide" id="slide23">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">AI在当下能够给创业者带来什么机会</h2>
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 60px;">
+                    <h3 style="color: #3b82f6; font-size: 4.2rem; text-align: center; margin-bottom: 40px; font-weight: bold;">独立开发者机会</h3>
+                    <div style="text-align: left; line-height: 1.8; max-width: 1000px;">
+                        <div style="background: rgba(245, 158, 11, 0.1); border-left: 4px solid #f59e0b; padding: 20px; margin-bottom: 25px; border-radius: 0 10px 10px 0;">
+                            <p style="color: #94a3b8; font-size: 1.7rem; margin: 0;">大厂还在沿袭非常古老的产研模式，产品/前端/后端/算法都是<span style="color: #f59e0b; font-weight: bold;">分工作业</span>，产品经理都很少自己写 prompt，只负责提需求，写 PRD，然后排期一个月后上线。</p>
+                        </div>
+                        <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981; padding: 20px; margin-bottom: 25px; border-radius: 0 10px 10px 0;">
+                            <p style="color: #94a3b8; font-size: 1.7rem; margin: 0;">对比好的创业公司人才都非常<span style="color: #10b981; font-weight: bold;">全栈</span>，产品能自己写 demo、做实验，在一两个人内快速完成从洞察需求到上线迭代的闭环，更容易生长出<span style="color: #3b82f6; font-weight: bold; font-size: 1.8rem;">AI独立开发者</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片24: 出海机会 -->
+        <div class="slide" id="slide24">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">AI在当下能够给创业者带来什么机会</h2>
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 60px;">
+                    <h3 style="color: #3b82f6; font-size: 4.2rem; text-align: center; margin-bottom: 50px; font-weight: bold;">出海机会</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1000px;">
+                        <div style="background: rgba(16, 185, 129, 0.1); border: 2px solid rgba(16, 185, 129, 0.3); border-radius: 15px; padding: 30px; text-align: center;">
+                            <h4 style="color: #10b981; font-size: 2.6rem; margin-bottom: 20px; font-weight: bold;">AI天生的多语言能力</h4>
+                            <p style="color: #94a3b8; font-size: 1.9rem; margin: 0;">你的产品可以<span style="color: #f59e0b; font-weight: bold;">全球扩张</span></p>
+                        </div>
+                        <div style="background: rgba(239, 68, 68, 0.1); border: 2px solid rgba(239, 68, 68, 0.3); border-radius: 15px; padding: 30px; text-align: center;">
+                            <h4 style="color: #ef4444; font-size: 2.6rem; margin-bottom: 20px; font-weight: bold;">海外市场的降维打击</h4>
+                            <p style="color: #94a3b8; font-size: 1.9rem; margin: 0;">技术优势转化为市场优势</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片25: AI应用场景分析 -->
+        <div class="slide" id="slide25">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">AI在当下能够给创业者带来什么机会</h2>
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 60px;">
+                    <div style="text-align: left; line-height: 1.8; max-width: 1000px;">
+                        <div style="background: rgba(59, 130, 246, 0.1); border: 2px solid rgba(59, 130, 246, 0.3); border-radius: 15px; padding: 30px; margin-bottom: 25px;">
+                            <p style="color: #94a3b8; font-size: 1.7rem; margin: 0;">AI 不同于十年前的 <span style="color: #f59e0b; font-weight: bold;">移动互联网</span> 革命，很难创造新的场景和需求；所以思路还是找<span style="color: #10b981; font-weight: bold;">老场景</span>，看哪些场景下 AI 可以带来显著的 <span style="color: #3b82f6; font-weight: bold;">"加成作用"</span>。</p>
+                        </div>
+                        <div style="background: rgba(239, 68, 68, 0.1); border: 2px solid rgba(239, 68, 68, 0.3); border-radius: 15px; padding: 30px;">
+                            <p style="color: #94a3b8; font-size: 1.7rem; margin: 0;">先看下目前AI应用比较普遍的一些场景，可能的一些<span style="color: #ef4444; font-weight: bold;">问题和机会</span>。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片26: 自动化+AI终极目标 -->
+        <div class="slide" id="slide26">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">AI在当下能够给创业者带来什么机会</h2>
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 60px;">
+                    <h3 style="color: #3b82f6; font-size: 3.6rem; text-align: center; margin-bottom: 50px; font-weight: bold;">自动化+AI是短期变革的终极目标</h3>
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 60px;">
+                        <div style="background: rgba(16, 185, 129, 0.1); border: 2px solid rgba(16, 185, 129, 0.3); border-radius: 15px; padding: 30px; text-align: center; min-width: 200px;">
+                            <h4 style="color: #10b981; font-size: 2.6rem; margin-bottom: 15px; font-weight: bold;">人力的成本</h4>
+                            <p style="color: #94a3b8; font-size: 1.7rem; margin: 0;">持续上升</p>
+                        </div>
+                        <div style="font-size: 3.6rem; color: #f59e0b; font-weight: bold;">VS</div>
+                        <div style="background: rgba(59, 130, 246, 0.1); border: 2px solid rgba(59, 130, 246, 0.3); border-radius: 15px; padding: 30px; text-align: center; min-width: 200px;">
+                            <h4 style="color: #3b82f6; font-size: 2.6rem; margin-bottom: 15px; font-weight: bold;">机器的成本</h4>
+                            <p style="color: #94a3b8; font-size: 1.7rem; margin: 0;">持续下降</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片27: 功能结构图 -->
+        <div class="slide" id="slide27">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">AI在当下能够给创业者带来什么机会</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <img src="img/0024.png" alt="功能结构图">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片28: 自动化+AI终极目标 -->
+        <div class="slide" id="slide28">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">AI在当下能够给创业者带来什么机会</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <img src="img/0025.png" alt="自动化+AI终极目标">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片29: 自动化+AI终极目标 -->
+        <div class="slide" id="slide29">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">AI在当下能够给创业者带来什么机会</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <img src="img/0026.png" alt="自动化+AI终极目标">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片30: 自动化+AI终极目标 -->
+        <div class="slide" id="slide30">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">AI在当下能够给创业者带来什么机会</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <img src="img/0027.png" alt="自动化+AI终极目标">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片31: 自动化+AI终极目标 -->
+        <div class="slide" id="slide31">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">AI在当下能够给创业者带来什么机会</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <img src="img/0028.png" alt="自动化+AI终极目标">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片32: 自动化+AI终极目标 -->
+        <div class="slide" id="slide32">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">AI在当下能够给创业者带来什么机会</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <img src="img/0029.png" alt="自动化+AI终极目标">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片33: 自动化+AI终极目标 -->
+        <div class="slide" id="slide33">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">AI在当下能够给创业者带来什么机会</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <img src="img/0030.png" alt="自动化+AI终极目标">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片34: AI演示视频 -->
+        <div class="slide" id="slide34">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100vh; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding-top: 80px;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">AI在当下能够给创业者带来什么机会</h2>
+                <div class="image-container" style="gap: 30px !important; width: auto !important; max-width: none !important; max-height: none !important; display: flex !important; align-items: center !important; justify-content: center !important;">
+                    <div class="image-wrapper" style="display: flex !important; flex-direction: column !important; align-items: center !important; width: auto !important; height: auto !important;">
+                        <div class="video-border-wrapper" style="display: inline-block; padding: 8px; border: 3px solid rgba(255, 255, 255, 0.4); border-radius: 15px; background: rgba(255, 255, 255, 0.08); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); overflow: hidden;">
+                            <video id="video34_1" src="img/AI_yxsj.mp4" loop="false" tabindex="-1">
+                                您的浏览器不支持视频播放。
+                            </video>
+                        </div>
+                        <div style="color: white; font-size: 1.5rem; font-weight: bold; margin-top: 15px; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8); text-align: center;">AI营销</div>
+                    </div>
+                    <div class="image-wrapper" style="display: flex !important; flex-direction: column !important; align-items: center !important; width: auto !important; height: auto !important;">
+                        <div class="video-border-wrapper" style="display: inline-block; padding: 8px; border: 3px solid rgba(255, 255, 255, 0.4); border-radius: 15px; background: rgba(255, 255, 255, 0.08); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); overflow: hidden;">
+                            <video id="video34_2" src="img/AI_zbsj.mp4" loop="false" tabindex="-1">
+                                您的浏览器不支持视频播放。
+                            </video>
+                        </div>
+                        <div style="color: white; font-size: 1.5rem; font-weight: bold; margin-top: 15px; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8); text-align: center;">AI直播</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片35: 自动化+AI终极目标 -->
+        <div class="slide" id="slide35">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">AI在当下能够给创业者带来什么机会</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <img src="img/0031.png" alt="自动化+AI终极目标">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片35: 自动化+AI终极目标 -->
+        <div class="slide" id="slide35">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">AI在当下能够给创业者带来什么机会</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <img src="img/0032.png" alt="自动化+AI终极目标">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片36: 自动化+AI终极目标 -->
+        <div class="slide" id="slide36">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">AI在当下能够给创业者带来什么机会</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <img src="img/0033.png" alt="自动化+AI终极目标">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片37: 自动化+AI终极目标 -->
+        <div class="slide" id="slide37">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">AI在当下能够给创业者带来什么机会</h2>
+                <div class="image-container">
+                    <div class="image-wrapper ">
+                        <img src="img/0034.png" alt="自动化+AI终极目标">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片38: 如何帮助创业者构建创业体系 -->
+        <div class="slide" id="slide38">
+            <div class="slide-content">
+                <h1 style="font-size: 8rem; margin-bottom: 40px;">03</h1>
+                <h2 style="text-align: center; margin: 0; font-size: 2.5rem; color: white;">如何帮助创业者构建创业体系</h2>
+            </div>
+        </div>
+
+        <!-- 幻灯片39: 如何帮助创业者构建创业体系 -->
+        <div class="slide" id="slide39">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">如何帮助创业者构建创业体系</h2>
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 0 60px;">
+                    
+                    <!-- 大标题 -->
+                    <h1 style="color: #3b82f6; font-size: 5rem; text-align: center; margin-bottom: 30px; font-weight: bold; background: linear-gradient(135deg, #3b82f6, #1d4ed8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">臻AI计划</h1>
+                    
+                    <!-- 副标题 -->
+                    <p style="color: #10b981; font-size: 2.2rem; text-align: center; margin-bottom: 60px; font-weight: 500; line-height: 1.4;">真(正)的AI，也是臻(至)的AI，提供AI服务</p>
+                    
+                    <!-- 两个核心特点 -->
+                    <div style="display: flex; gap: 60px; margin-bottom: 40px;">
+                        <div style="background: rgba(59, 130, 246, 0.1); border: 2px solid rgba(59, 130, 246, 0.3); border-radius: 15px; padding: 40px; text-align: center; min-width: 300px;">
+                            <div style="font-size: 4rem; margin-bottom: 20px;">🚀</div>
+                            <h3 style="color: #3b82f6; font-size: 2.4rem; margin-bottom: 15px; font-weight: bold;">让你一人成团</h3>
+                            <p style="color: #94a3b8; font-size: 1.4rem; margin: 0; line-height: 1.5;">AI赋能，个人即团队</p>
+                        </div>
+                        
+                        <div style="background: rgba(16, 185, 129, 0.1); border: 2px solid rgba(16, 185, 129, 0.3); border-radius: 15px; padding: 40px; text-align: center; min-width: 300px;">
+                            <div style="font-size: 4rem; margin-bottom: 20px;">⚡</div>
+                            <h3 style="color: #10b981; font-size: 2.4rem; margin-bottom: 15px; font-weight: bold;">让你拿来即用</h3>
+                            <p style="color: #94a3b8; font-size: 1.4rem; margin: 0; line-height: 1.5;">即插即用，快速上手</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 底部装饰 -->
+                    <div style="text-align: center; margin-top: 40px;">
+                        <div style="display: flex; gap: 40px; justify-content: center; align-items: center;">
+                            <p style="color: #f59e0b; font-size: 1.4rem; margin: 0; font-weight: 500;">zhenAI.studio</p>
+                            <p style="color: #f59e0b; font-size: 1.4rem; margin: 0; font-weight: 500;">zhenAI.design</p>
+                            <p style="color: #f59e0b; font-size: 1.4rem; margin: 0; font-weight: 500;">zhenAI.plus</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片40: 如何帮助创业者构建创业体系 -->
+        <div class="slide" id="slide40">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">如何帮助创业者构建创业体系</h2>
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 0 60px;">
+                    
+                    <!-- 大标题 -->
+                    <h1 style="color: #3b82f6; font-size: 4.5rem; text-align: center; margin-bottom: 20px; font-weight: bold; background: linear-gradient(135deg, #3b82f6, #1d4ed8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">让你一人成团</h1>
+                    
+                    <!-- 副标题 -->
+                    <p style="color: #10b981; font-size: 2rem; text-align: center; margin-bottom: 60px; font-weight: 500;">zhenAI.studio，负责知识培训，线上线下课程</p>
+                    
+                    <!-- 三个服务项目 -->
+                    <div style="display: flex; gap: 40px; margin-bottom: 40px;">
+                        <div style="background: rgba(59, 130, 246, 0.1); border: 2px solid rgba(59, 130, 246, 0.3); border-radius: 15px; padding: 35px; text-align: center; min-width: 250px;">
+                            <div style="font-size: 3.5rem; margin-bottom: 15px;">📚</div>
+                            <h3 style="color: #3b82f6; font-size: 2rem; margin-bottom: 10px; font-weight: bold;">AI知识培训</h3>
+                            <p style="color: #94a3b8; font-size: 1.2rem; margin: 0; line-height: 1.4;">系统化AI知识体系</p>
+                        </div>
+                        
+                        <div style="background: rgba(16, 185, 129, 0.1); border: 2px solid rgba(16, 185, 129, 0.3); border-radius: 15px; padding: 35px; text-align: center; min-width: 250px;">
+                            <div style="font-size: 3.5rem; margin-bottom: 15px;">🎯</div>
+                            <h3 style="color: #10b981; font-size: 2rem; margin-bottom: 10px; font-weight: bold;">AI业务落地</h3>
+                            <p style="color: #94a3b8; font-size: 1.2rem; margin: 0; line-height: 1.4;">实战业务应用指导</p>
+                        </div>
+                        
+                        <div style="background: rgba(245, 158, 11, 0.1); border: 2px solid rgba(245, 158, 11, 0.3); border-radius: 15px; padding: 35px; text-align: center; min-width: 250px;">
+                            <div style="font-size: 3.5rem; margin-bottom: 15px;">🛠️</div>
+                            <h3 style="color: #f59e0b; font-size: 2rem; margin-bottom: 10px; font-weight: bold;">AI工具使用</h3>
+                            <p style="color: #94a3b8; font-size: 1.2rem; margin: 0; line-height: 1.4;">工具实操技能培训</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片41: 如何帮助创业者构建创业体系 -->
+        <div class="slide" id="slide41">
+            <div class="slide-content" style="position: relative; width: 100%; height: 100%;">
+                <h2 style="position: fixed; top: 20px; left: 20px; margin: 0; z-index: 1000; background: rgba(0, 0, 0, 0.7); color: white; padding: 10px 15px; border-radius: 5px;">如何帮助创业者构建创业体系</h2>
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 0 60px;">
+                    
+                    <!-- 大标题 -->
+                    <h1 style="color: #10b981; font-size: 4.5rem; text-align: center; margin-bottom: 20px; font-weight: bold; background: linear-gradient(135deg, #10b981, #059669); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">让你拿来即用</h1>
+                    
+                    <!-- 副标题 -->
+                    <p style="color: #3b82f6; font-size: 2rem; text-align: center; margin-bottom: 60px; font-weight: 500;">zhenAI.plus，负责代理搭建，专人对接业务</p>
+                    
+                    <!-- 三个服务项目 -->
+                    <div style="display: flex; gap: 40px; margin-bottom: 40px;">
+                        <div style="background: rgba(239, 68, 68, 0.1); border: 2px solid rgba(239, 68, 68, 0.3); border-radius: 15px; padding: 35px; text-align: center; min-width: 250px;">
+                            <div style="font-size: 3.5rem; margin-bottom: 15px;">📈</div>
+                            <h3 style="color: #ef4444; font-size: 2rem; margin-bottom: 10px; font-weight: bold;">AI自动化营销</h3>
+                            <p style="color: #94a3b8; font-size: 1.2rem; margin: 0; line-height: 1.4;">智能营销系统搭建</p>
+                        </div>
+                        
+                        <div style="background: rgba(168, 85, 247, 0.1); border: 2px solid rgba(168, 85, 247, 0.3); border-radius: 15px; padding: 35px; text-align: center; min-width: 250px;">
+                            <div style="font-size: 3.5rem; margin-bottom: 15px;">⚙️</div>
+                            <h3 style="color: #a855f7; font-size: 2rem; margin-bottom: 10px; font-weight: bold;">AI自动化运营</h3>
+                            <p style="color: #94a3b8; font-size: 1.2rem; margin: 0; line-height: 1.4;">运营流程自动化</p>
+                        </div>
+                        
+                        <div style="background: rgba(34, 197, 94, 0.1); border: 2px solid rgba(34, 197, 94, 0.3); border-radius: 15px; padding: 35px; text-align: center; min-width: 250px;">
+                            <div style="font-size: 3.5rem; margin-bottom: 15px;">💰</div>
+                            <h3 style="color: #22c55e; font-size: 2rem; margin-bottom: 10px; font-weight: bold;">AI自动化销售</h3>
+                            <p style="color: #94a3b8; font-size: 1.2rem; margin: 0; line-height: 1.4;">销售流程智能化</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片44: 谢谢观看 -->
+        <div class="slide" id="slide44">
+            <div class="slide-content">
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 0 60px;">
+                    <h3 style="color: #3b82f6; font-size: 5rem; text-align: center; margin-bottom: 40px; font-weight: bold;">谢谢观看</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片计数器 -->
+        <div class="slide-counter">
+            <button class="nav-arrow" onclick="previousSlide()">←</button>
+            <span id="currentSlide">1</span> / <span id="totalSlides">44</span>
+            <button class="nav-arrow" onclick="nextSlide()">→</button>
+        </div>
+
+        <!-- 全屏按钮 -->
+        <div class="fullscreen-btn" onclick="toggleFullscreen()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 3H5C3.89543 3 3 3.89543 3 5V8M21 8V5C21 3.89543 20.1046 3 19 3H16M16 21H19C20.1046 21 21 20.1046 21 19V16M8 21H5C3.89543 21 3 20.1046 3 19V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            document.getElementById('currentSlide').textContent = index + 1;
+            
+            // 控制第17页视频播放
+            const video17 = document.getElementById('video17');
+            if (video17) {
+                if (index === 16) { // 第17页（索引16）
+                    video17.currentTime = 0; // 重置视频到开始
+                    video17.pause(); // 不自动播放，等待按向下箭头键
+                } else {
+                    video17.pause(); // 离开第17页时暂停视频
+                }
+            }
+            
+            // 控制第34页视频播放
+            const video34_1 = document.getElementById('video34_1');
+            const video34_2 = document.getElementById('video34_2');
+            if (index === 33) { // 第34页（索引33）
+                if (video34_1) {
+                    video34_1.currentTime = 0; // 重置视频到开始
+                    video34_1.pause(); // 不自动播放
+                }
+                if (video34_2) {
+                    video34_2.currentTime = 0; // 重置视频到开始
+                    video34_2.pause(); // 不自动播放
+                }
+            } else {
+                // 离开第34页时暂停所有视频
+                if (video34_1) video34_1.pause();
+                if (video34_2) video34_2.pause();
+            }
+        }
+        
+
+
+        function nextSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % totalSlides;
+            showSlide(currentSlideIndex);
+        }
+
+        function previousSlide() {
+            currentSlideIndex = (currentSlideIndex - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlideIndex);
+        }
+
+        // 键盘导航 - 使用事件捕获确保在任何情况下都能响应
+        document.addEventListener('keydown', function(event) {
+            console.log('键盘事件:', event.key, '当前页面:', currentSlideIndex + 1);
+            
+            // 防止事件被其他元素阻止
+            event.stopPropagation();
+            
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                event.preventDefault(); // 防止默认行为
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                event.preventDefault(); // 防止默认行为
+                previousSlide();
+            } else if (event.key === 'ArrowDown') {
+                event.preventDefault(); // 防止默认行为
+                // 第17页：播放视频
+                if (currentSlideIndex === 16) { // 第17页索引是16
+                    playVideo17();
+                }
+                // 第34页：播放第一个视频 (AI_yxsj.mp4)
+                else if (currentSlideIndex === 33) { // 第34页索引是33
+                    playVideo34_1();
+                }
+            } else if (event.key === 'ArrowUp') {
+                event.preventDefault(); // 防止默认行为
+                // 第34页：播放第二个视频 (AI_zbsj.mp4)
+                if (currentSlideIndex === 33) { // 第34页索引是33
+                    playVideo34_2();
+                }
+            }
+        }, true); // 使用事件捕获模式
+
+        // 移除全局点击导航，避免干扰播放按钮
+        // 只保留键盘导航和右下角的导航按钮
+
+        // 初始化
+        showSlide(0);
+        
+        // 第17页视频播放函数（按向下箭头键触发）
+        function playVideo17() {
+            console.log('向下箭头键播放第17页视频');
+            
+            const video = document.getElementById('video17');
+            
+            if (!video) {
+                console.error('第17页视频元素不存在');
+                return;
+            }
+            
+            console.log('开始播放第17页视频');
+            video.currentTime = 0; // 从头开始播放
+            video.play().then(() => {
+                console.log('第17页视频播放成功');
+            }).catch(e => {
+                console.error('第17页视频播放失败:', e);
+            });
+        }
+
+        // 第34页第一个视频播放函数（按向下箭头键触发）
+        function playVideo34_1() {
+            console.log('向下箭头键播放第34页第一个视频 (AI_yxsj.mp4)');
+            
+            const video1 = document.getElementById('video34_1');
+            const video2 = document.getElementById('video34_2');
+            
+            if (!video1) {
+                console.error('第34页第一个视频元素不存在');
+                return;
+            }
+            
+            // 停止第二个视频
+            if (video2 && !video2.paused) {
+                video2.pause();
+                console.log('暂停第二个视频');
+            }
+            
+            console.log('开始播放第一个视频');
+            video1.currentTime = 0; // 从头开始播放
+            video1.play().then(() => {
+                console.log('第一个视频播放成功');
+            }).catch(e => {
+                console.error('第一个视频播放失败:', e);
+            });
+        }
+
+        // 第34页第二个视频播放函数（按向上箭头键触发）
+        function playVideo34_2() {
+            console.log('向上箭头键播放第34页第二个视频 (AI_zbsj.mp4)');
+            
+            const video1 = document.getElementById('video34_1');
+            const video2 = document.getElementById('video34_2');
+            
+            if (!video2) {
+                console.error('第34页第二个视频元素不存在');
+                return;
+            }
+            
+            // 停止第一个视频
+            if (video1 && !video1.paused) {
+                video1.pause();
+                console.log('暂停第一个视频');
+            }
+            
+            console.log('开始播放第二个视频');
+            video2.currentTime = 0; // 从头开始播放
+            video2.play().then(() => {
+                console.log('第二个视频播放成功');
+            }).catch(e => {
+                console.error('第二个视频播放失败:', e);
+            });
+        }
+
+        // 视频键盘控制初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM加载完成，视频键盘控制已初始化');
+            console.log('第17页：向下箭头键播放视频');
+            console.log('第34页：向下箭头键播放AI_yxsj.mp4，向上箭头键播放AI_zbsj.mp4');
+            
+            // 确保所有视频不会循环播放
+            const allVideos = ['video17', 'video34_1', 'video34_2'];
+            allVideos.forEach(videoId => {
+                const video = document.getElementById(videoId);
+                if (video) {
+                    video.loop = false; // 确保不循环播放
+                    video.addEventListener('ended', function() {
+                        console.log(`视频 ${videoId} 播放结束，不会重复播放`);
+                        // 确保视频停在最后一帧，不重新开始
+                        this.pause();
+                    });
+                    console.log(`已为视频 ${videoId} 设置不循环播放`);
+                }
+            });
+            
+            // 添加window级别的键盘监听器作为备份，确保全屏模式下仍然有效
+            window.addEventListener('keydown', function(event) {
+                console.log('Window级键盘事件:', event.key);
+                
+                // 只处理方向键，避免重复处理
+                if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(event.key)) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    
+                    if (event.key === 'ArrowRight' || event.key === ' ') {
+                        nextSlide();
+                    } else if (event.key === 'ArrowLeft') {
+                        previousSlide();
+                    } else if (event.key === 'ArrowDown') {
+                        if (currentSlideIndex === 16) { // 第17页
+                            playVideo17();
+                        } else if (currentSlideIndex === 33) { // 第34页
+                            playVideo34_1();
+                        }
+                    } else if (event.key === 'ArrowUp') {
+                        if (currentSlideIndex === 33) { // 第34页
+                            playVideo34_2();
+                        }
+                    }
+                }
+            }, true);
+        });
+
+        // 全屏功能
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                // 进入全屏
+                if (document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen();
+                } else if (document.documentElement.webkitRequestFullscreen) {
+                    document.documentElement.webkitRequestFullscreen();
+                } else if (document.documentElement.msRequestFullscreen) {
+                    document.documentElement.msRequestFullscreen();
+                }
+            } else {
+                // 退出全屏
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+            }
+        }
+
+        // 监听全屏状态变化
+        document.addEventListener('fullscreenchange', handleFullscreenChange);
+        document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+        document.addEventListener('msfullscreenchange', handleFullscreenChange);
+
+        function handleFullscreenChange() {
+            const fullscreenBtn = document.querySelector('.fullscreen-btn');
+            if (document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement) {
+                // 全屏状态
+                fullscreenBtn.innerHTML = `
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 9L4 4M20 4L15 9M15 15L20 20M4 20L9 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                `;
+            } else {
+                // 非全屏状态
+                fullscreenBtn.innerHTML = `
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 3H5C3.89543 3 3 3.89543 3 5V8M21 8V5C21 3.89543 20.1046 3 19 3H16M16 21H19C20.1046 21 21 20.1046 21 19V16M8 21H5C3.89543 21 3 20.1046 3 19V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                `;
+            }
+        }
+    </script>
+</body>
+</html> 
